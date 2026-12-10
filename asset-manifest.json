@@ -1,8 +1,11 @@
 {
   "files": {
-    "main.css": "/LoreKeeper/static/css/main.9531d04e.css",
-    "main.js": "/LoreKeeper/static/js/main.800fd207.js",
+    "main.css": "/LoreKeeper/static/css/main.94035c81.css",
+    "main.js": "/LoreKeeper/static/js/main.3c4bd013.js",
     "static/js/453.ed0b1c71.chunk.js": "/LoreKeeper/static/js/453.ed0b1c71.chunk.js",
+    "static/media/Countries.png": "/LoreKeeper/static/media/Countries.d605b4b0fec9ae7f9cbb.png",
+    "static/media/Races.png": "/LoreKeeper/static/media/Races.6b0b1024dc89ab384fd0.png",
+    "static/media/Regions.png": "/LoreKeeper/static/media/Regions.ff0648b0157a8c02a4a2.png",
     "static/media/KironaanFont.ttf": "/LoreKeeper/static/media/KironaanFont.16d20184bcfb3dae29d6.ttf",
     "static/media/Logo.jpg": "/LoreKeeper/static/media/Logo.5be397fed6557eb60aed.jpg",
     "static/media/EasternFenHisanEmpire.png": "/LoreKeeper/static/media/EasternFenHisanEmpire.bf9509a6517beee2fa15.png",
@@ -27,12 +30,12 @@
     "static/media/GlyphShape.png": "/LoreKeeper/static/media/GlyphShape.eeb70f5fe87dc5178501.png",
     "static/media/Fort.png": "/LoreKeeper/static/media/Fort.f9279d02dcd1431052b7.png",
     "index.html": "/LoreKeeper/index.html",
-    "main.9531d04e.css.map": "/LoreKeeper/static/css/main.9531d04e.css.map",
-    "main.800fd207.js.map": "/LoreKeeper/static/js/main.800fd207.js.map",
+    "main.94035c81.css.map": "/LoreKeeper/static/css/main.94035c81.css.map",
+    "main.3c4bd013.js.map": "/LoreKeeper/static/js/main.3c4bd013.js.map",
     "453.ed0b1c71.chunk.js.map": "/LoreKeeper/static/js/453.ed0b1c71.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.9531d04e.css",
-    "static/js/main.800fd207.js"
+    "static/css/main.94035c81.css",
+    "static/js/main.3c4bd013.js"
   ]
 }
