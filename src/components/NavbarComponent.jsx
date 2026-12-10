@@ -52,6 +52,7 @@ function NavbarComponent() {
                             <Link to="/locations">Locations</Link>
                             <Link to="/politicalEntities">Political Entities</Link>
                             <Link to="/alliances">Alliances</Link>
+                            <Link to="/calendar">Calendar</Link>
                         </div>
                     </li>
 
@@ -81,6 +82,7 @@ function NavbarComponent() {
                     <li className="navbar-item"><Link to="/characters">Characters</Link></li>
                     <li className="navbar-item"><Link to="/important-events">Important Events</Link></li>
                     <li className="navbar-item"><Link to="/timeline">Timeline</Link></li>
+                    <li className="navbar-item"><Link to="/calendar">Calendar</Link></li>
                     <li className="navbar-item"><Link to="/locations">Locations</Link></li>
                     <li className="navbar-item"><Link to="/politicalEntities">Political Entities</Link></li>
                     <li className="navbar-item"><Link to="/alliances">Alliances</Link></li>

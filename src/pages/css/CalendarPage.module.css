@@ -1,0 +1,13 @@
+.summary { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.stat { background: white; border: 2.5px solid #ddae79; border-radius: 8px; padding: 10px 20px; text-align: center; }
+.stat strong { display: block; font-size: 28px; }
+.seasonTitle { margin-top: 30px; border-bottom: 2px solid #ddae79; padding-bottom: 5px; }
+.months { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+.month { background: white; border: 2.5px solid #ddae79; border-radius: 8px; padding: 12px; color: black; }
+.month h3 { margin: 0 0 4px 0; }
+.abbr { font-weight: bold; color: #8a6a3c; }
+.range { font-size: 14px; color: #555; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.day { text-align: center; padding: 4px 0; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+.converter { background: white; border: 2.5px solid #ddae79; border-radius: 8px; padding: 12px; margin-bottom: 20px; color: black; }
+.converter input { margin: 0 10px; width: 90px; }

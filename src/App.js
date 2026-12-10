@@ -19,6 +19,7 @@ import ChapterPage from './pages/subPages/ChapterPage';
 import SingleStoryPage from './pages/subPages/SingleStoryPage';
 import AddChapterPage from './pages/subPages/AddChapterPage'
 import TimelinePage from './pages/TimelinePage';
+import CalendarPage from './pages/CalendarPage';
 import ImportantEventsPage from './pages/ImportantEventsPage';
 import LocationsPage from './pages/LocationsPage';
 import SingleLocationPage from './pages/subPages/SingleLocationsPage';
@@ -131,6 +132,9 @@ const AppWrapper = () => {
 
         {/* Timeline */}
         <Route path="/timeline" element={<PrivateRoute element={<TimelinePage />} />} />
+
+        {/* Calendar */}
+        <Route path="/calendar" element={<PrivateRoute element={<CalendarPage />} />} />
 
         {/* Not Found */}
         <Route path="*" element={<NotFoundPage />} />

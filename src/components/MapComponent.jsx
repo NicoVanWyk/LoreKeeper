@@ -1,21 +1,32 @@
 // Base Imports
 import React, { useState } from 'react';
 // Import Leaflet
-import { MapContainer, ImageOverlay, LayersControl } from 'react-leaflet';
+import { MapContainer, ImageOverlay } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 // Map images (bundled with the project)
 import baseMapUrl from '../assets/Maps/Countries.png';
 import regionsMap from '../assets/Maps/Regions.png';
+import racesMap from '../assets/Maps/Races.png';
 
 // Set the bounds of the map for plotting
 const bounds = [[0, 0], [5111, 6809]];
 
+// Overlays drawn on top of the base map, in stacking order (first = lowest)
+const overlays = [
+    { key: 'regions', label: 'Regions', url: regionsMap, defaultVisible: true },
+    { key: 'races', label: 'Races', url: racesMap, defaultVisible: false },
+];
+
 const MapComponent = () => {
     // Usestates
-    // --Map Overlay
-    const [regionOverlayVisible, setRegionOverlayVisible] = useState(true);
-    const [regionOpacity, setRegionOpacity] = useState(0.5);
+    // --Map Overlays: { [key]: { visible, opacity } }
+    const [overlayState, setOverlayState] = useState(
+        Object.fromEntries(overlays.map(o => [o.key, { visible: o.defaultVisible, opacity: 0.5 }]))
+    );
+
+    const updateOverlay = (key, changes) =>
+        setOverlayState(prev => ({ ...prev, [key]: { ...prev[key], ...changes } }));
 
     return (
         <div>
@@ -23,32 +34,40 @@ const MapComponent = () => {
             <div style={{ padding: '10px', background: '#f5f5f5', borderBottom: '1px solid #ddd' }}>
                 <h2>Map Controls</h2>
 
-                {/* --Toggle Region Overlay */}
-                <label>
-                    Show Region Overlay
-                    <input
-                        type="checkbox"
-                        checked={regionOverlayVisible}
-                        onChange={(e) => setRegionOverlayVisible(e.target.checked)}
-                    />
-                </label>
+                {overlays.map(({ key, label }) => {
+                    const { visible, opacity } = overlayState[key];
+                    return (
+                        <div key={key} style={{ marginTop: '10px' }}>
+                            {/* --Toggle Overlay */}
+                            <label>
+                                Show {label} Overlay
+                                <input
+                                    type="checkbox"
+                                    checked={visible}
+                                    onChange={(e) => updateOverlay(key, { visible: e.target.checked })}
+                                    style={{ marginLeft: '6px' }}
+                                />
+                            </label>
 
-                {/* --Slider for Region Overlay Opacity */}
-                {regionOverlayVisible && (
-                    <div style={{ marginTop: '10px' }}>
-                        <label>Region Overlay Opacity:</label>
-                        <input
-                            type="range"
-                            min="0"
-                            max="1"
-                            step="0.01"
-                            value={regionOpacity}
-                            onChange={(e) => setRegionOpacity(e.target.value)}
-                            style={{ marginLeft: '10px', width: '200px' }}
-                        />
-                        <span style={{ marginLeft: '10px' }}>{Math.round(regionOpacity * 100)}%</span>
-                    </div>
-                )}
+                            {/* --Slider for Overlay Opacity */}
+                            {visible && (
+                                <span style={{ marginLeft: '20px' }}>
+                                    <label>{label} Opacity:</label>
+                                    <input
+                                        type="range"
+                                        min="0"
+                                        max="1"
+                                        step="0.01"
+                                        value={opacity}
+                                        onChange={(e) => updateOverlay(key, { opacity: Number(e.target.value) })}
+                                        style={{ marginLeft: '10px', width: '200px' }}
+                                    />
+                                    <span style={{ marginLeft: '10px' }}>{Math.round(opacity * 100)}%</span>
+                                </span>
+                            )}
+                        </div>
+                    );
+                })}
             </div>
 
             {/* Map */}
@@ -61,18 +80,18 @@ const MapComponent = () => {
                 crs={L.CRS.Simple}
             >
                 {/* --Base Map */}
-                <ImageOverlay
-                    url={baseMapUrl}
-                    bounds={bounds}
-                />
+                <ImageOverlay url={baseMapUrl} bounds={bounds} />
 
-                {/* --Region Overlay */}
-                {regionOverlayVisible && (
-                    <ImageOverlay
-                        url={regionsMap}
-                        bounds={bounds}
-                        opacity={regionOpacity} // ---Set opacity dynamically
-                    />
+                {/* --Overlays */}
+                {overlays.map(({ key, url }) =>
+                    overlayState[key].visible && (
+                        <ImageOverlay
+                            key={key}
+                            url={url}
+                            bounds={bounds}
+                            opacity={overlayState[key].opacity}
+                        />
+                    )
                 )}
             </MapContainer>
         </div>
