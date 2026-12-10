@@ -52,6 +52,19 @@ function KironaanRenderer({englishText, wordSelections = [], terms, mode = 'both
             return resolveConceptShortcut(base);
         }
 
+        if (base.includes('_')) {
+            const parts = base.split('_');
+            const resolvedTerms = parts.map(p => {
+                const ms = findMatches(p);
+                return ms.length ? ms[0].term : p;
+            });
+            const resolvedTrans = parts.map(p => {
+                const ms = findMatches(p);
+                return ms.length ? ms[0].translation : p;
+            });
+            return {term: resolvedTerms.join('_'), translation: resolvedTrans.join(' '), type: null};
+        }
+
         if (sel?.termId) {
             const found = terms.find(t => t.id === sel.termId);
             if (found) return found;

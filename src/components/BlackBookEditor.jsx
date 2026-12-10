@@ -317,6 +317,19 @@ function BlackBookEditor({psalm, terms, onTermsChange, onSave, onClose, userId, 
 
         if (isConcept) return resolveConceptShortcut(base);
 
+        if (base.includes('_')) {
+            const parts = base.split('_');
+            const resolvedTerms = parts.map(p => {
+                const ms = findMatches(p);
+                return ms.length ? ms[0].term : p;
+            });
+            const resolvedTrans = parts.map(p => {
+                const ms = findMatches(p);
+                return ms.length ? ms[0].translation : p;
+            });
+            return {term: resolvedTerms.join('_'), translation: resolvedTrans.join(' '), type: null};
+        }
+
         if (sel?.termId) {
             const found = terms.find(t => t.id === sel.termId);
             if (found) return found;
@@ -330,6 +343,17 @@ function BlackBookEditor({psalm, terms, onTermsChange, onSave, onClose, userId, 
         if (isConceptShortcut(base)) return 'matched';
         const sel = wordSelections[wordIdx];
         if (sel?.termId && terms.find(t => t.id === sel.termId)) return 'matched';
+        if (base.includes('_')) {
+            const statuses = base.split('_').map(p => {
+                const ms = findMatches(p);
+                if (!ms.length) return findPartialMatches(p).length ? 'partial' : 'unmatched';
+                return ms.length > 1 ? 'ambiguous' : 'matched';
+            });
+            if (statuses.includes('unmatched')) return 'unmatched';
+            if (statuses.includes('partial')) return 'partial';
+            if (statuses.includes('ambiguous')) return 'ambiguous';
+            return 'matched';
+        }
         const ms = findMatches(base);
         if (!ms.length) return findPartialMatches(base).length ? 'partial' : 'unmatched';
         if (ms.length > 1) return 'ambiguous';

@@ -584,6 +584,18 @@ function ComposeTab({terms, onTermsChange, isAdmin}) {
     const resolveBase = (base, idx) => {
         if (isConceptShortcut(base)) return resolveConceptShortcut(base);
         if (selectedMeanings[idx]) return selectedMeanings[idx];
+        if (base.includes('_')) {
+            const parts = base.split('_');
+            const resolvedTerms = parts.map(p => {
+                const ms = findMatches(p);
+                return ms.length ? ms[0].term : p;
+            });
+            const resolvedTrans = parts.map(p => {
+                const ms = findMatches(p);
+                return ms.length ? ms[0].translation : p;
+            });
+            return {term: resolvedTerms.join('_'), translation: resolvedTrans.join(' '), type: null};
+        }
         const ms = findMatches(base);
         if (!ms.length) return {term: base, translation: null, type: null};
         return ms[0];
@@ -616,6 +628,17 @@ function ComposeTab({terms, onTermsChange, isAdmin}) {
         if (!normalize(base)) return null;
         if (isConceptShortcut(base)) return 'matched';
         if (selectedMeanings[idx]) return 'matched';
+        if (base.includes('_')) {
+            const statuses = base.split('_').map(p => {
+                const ms = findMatches(p);
+                if (!ms.length) return findPartialMatches(p).length ? 'partial' : 'unmatched';
+                return ms.length > 1 ? 'ambiguous' : 'matched';
+            });
+            if (statuses.includes('unmatched')) return 'unmatched';
+            if (statuses.includes('partial')) return 'partial';
+            if (statuses.includes('ambiguous')) return 'ambiguous';
+            return 'matched';
+        }
         const ms = findMatches(base);
         if (!ms.length) return findPartialMatches(base).length ? 'partial' : 'unmatched';
         if (ms.length > 1) return 'ambiguous';

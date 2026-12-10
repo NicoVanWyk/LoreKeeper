@@ -4,27 +4,18 @@ import React, { useState } from 'react';
 import { MapContainer, ImageOverlay, LayersControl } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+// Map images (bundled with the project)
+import baseMapUrl from '../assets/Maps/Countries.png';
+import regionsMap from '../assets/Maps/Regions.png';
 
 // Set the bounds of the map for plotting
 const bounds = [[0, 0], [5111, 6809]];
 
 const MapComponent = () => {
     // Usestates
-    // --Base Map
-    const [baseMap, setBaseMap] = useState("countryNames"); // ---Default Map
     // --Map Overlay
     const [regionOverlayVisible, setRegionOverlayVisible] = useState(true);
     const [regionOpacity, setRegionOpacity] = useState(0.5);
-
-    // URLs for base maps
-    const baseMapUrls = {
-        countryNames: "https://firebasestorage.googleapis.com/v0/b/lorekeeper-6ffd8.appspot.com/o/maps%2FCountries.png?alt=media&token=98f48d3f-55fe-47f7-91b4-3b119efece16",
-        landmarksCities: "https://firebasestorage.googleapis.com/v0/b/lorekeeper-6ffd8.appspot.com/o/maps%2FLandmarksAndCities.png?alt=media&token=a14789e0-c2eb-4ef8-ad61-9305c7543189",
-        combined: "https://firebasestorage.googleapis.com/v0/b/lorekeeper-6ffd8.appspot.com/o/maps%2FCombined.png?alt=media&token=46d40850-1382-47d1-a0d3-2aeb1b603b5b"
-    };
-
-    // URL for the regions overlay
-    const regionOverlayUrl = "https://firebasestorage.googleapis.com/v0/b/lorekeeper-6ffd8.appspot.com/o/maps%2FRegions.png?alt=media&token=35b3f4f8-6302-4a39-99a8-4042762853d0";
 
     return (
         <div>
@@ -32,22 +23,8 @@ const MapComponent = () => {
             <div style={{ padding: '10px', background: '#f5f5f5', borderBottom: '1px solid #ddd' }}>
                 <h2>Map Controls</h2>
 
-                {/* --Base Map Selection */}
-                <label>
-                    Base Map:
-                    <select
-                        value={baseMap}
-                        onChange={(e) => setBaseMap(e.target.value)}
-                        style={{ marginLeft: '10px' }}
-                    >
-                        <option value="countryNames">Country Names</option>
-                        <option value="landmarksCities">Landmarks & Cities</option>
-                        <option value="combined">Both</option>
-                    </select>
-                </label>
-
                 {/* --Toggle Region Overlay */}
-                <label style={{ marginLeft: '20px' }}>
+                <label>
                     Show Region Overlay
                     <input
                         type="checkbox"
@@ -85,14 +62,14 @@ const MapComponent = () => {
             >
                 {/* --Base Map */}
                 <ImageOverlay
-                    url={baseMapUrls[baseMap]}
+                    url={baseMapUrl}
                     bounds={bounds}
                 />
 
                 {/* --Region Overlay */}
                 {regionOverlayVisible && (
                     <ImageOverlay
-                        url={regionOverlayUrl}
+                        url={regionsMap}
                         bounds={bounds}
                         opacity={regionOpacity} // ---Set opacity dynamically
                     />
