@@ -1,4 +1,5 @@
 import { db } from '../firebase';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { collection, addDoc, getDocs, doc, getDoc, updateDoc } from 'firebase/firestore';
 
 // Reference to the 'Religions' collection
@@ -7,7 +8,7 @@ const religionsCollection = collection(db, 'Religions');
 // Add a new religion
 export const addReligion = async (religionData) => {
     try {
-        await addDoc(religionsCollection, religionData);
+        await addDoc(religionsCollection, withWorld(religionData));
     } catch (error) {
         console.error('Error adding religion: ', error);
         throw error;
@@ -19,7 +20,7 @@ export const getAllReligions = async () => {
     try {
         const snapshot = await getDocs(religionsCollection);
         const religions = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        return religions;
+        return filterByWorld(religions);
     } catch (error) {
         console.error('Error getting religions: ', error);
         throw error;

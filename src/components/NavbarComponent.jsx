@@ -6,6 +6,7 @@ import './css/NavbarComponent.css';
 import { Link } from 'react-router-dom';
 // Image Imports
 import logo from '../assets/Logo.jpg';
+import WorldToggle from './WorldToggle';
 
 function NavbarComponent() {
     // UseStates
@@ -20,7 +21,10 @@ function NavbarComponent() {
     return (
         <nav className="navbar" style={{ zIndex: '9' }}>
             <div className="navbar-content">
-                <img src={logo} alt="Logo" className="navbar-logo-mobile" />
+                <div className="navbar-logo-mobile-block">
+                    <img src={logo} alt="Logo" className="navbar-logo-mobile" />
+                    <WorldToggle />
+                </div>
                 <button className="navbar-toggle" onClick={toggleMenu}>
                     ☰
                 </button>
@@ -56,7 +60,10 @@ function NavbarComponent() {
                         </div>
                     </li>
 
-                    <img src={logo} alt="Logo" className="navbar-logo" />
+                    <li className="navbar-logo-block">
+                        <img src={logo} alt="Logo" className="navbar-logo" />
+                        <WorldToggle />
+                    </li>
 
                     <li className="navbar-item dropdown">
                         <Link to="/magic" className="dropbtn">Magic</Link>

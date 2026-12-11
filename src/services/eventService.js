@@ -1,11 +1,12 @@
 import { db } from '../firebase';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { collection, addDoc, getDocs, doc, getDoc, updateDoc } from 'firebase/firestore';
 
 const eventsCollection = collection(db, 'Events');
 
 export const addEvent = async (eventData) => {
     try {
-        await addDoc(eventsCollection, eventData);
+        await addDoc(eventsCollection, withWorld(eventData));
     } catch (error) {
         console.error('Error adding event: ', error);
         throw error;
@@ -16,7 +17,7 @@ export const getAllEvents = async () => {
     try {
         const snapshot = await getDocs(eventsCollection);
         const events = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        return events;
+        return filterByWorld(events);
     } catch (error) {
         console.error('Error getting events: ', error);
         throw error;

@@ -1,16 +1,17 @@
 // src/services/locationsService.js
 import { db } from '../firebase';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { collection, addDoc, deleteDoc, doc, getDocs, updateDoc, getDoc } from 'firebase/firestore';
 
 const locationsCollection = collection(db, 'Locations');
 
 export const getAllLocations = async () => {
     const snapshot = await getDocs(locationsCollection);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return filterByWorld(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
 };
 
 export const addLocation = async (location) => {
-    return await addDoc(locationsCollection, location);
+    return await addDoc(locationsCollection, withWorld(location));
 };
 
 export const deleteLocation = async (id) => {

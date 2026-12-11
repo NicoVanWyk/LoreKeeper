@@ -5,6 +5,9 @@ import NotFoundPage from './pages/NotFoundPage';
 import RegisterPage from './pages/RegisterPage';
 import PrivateRoute from './components/PrivateRoute';
 import { AuthProvider } from './contexts/authContext';
+import { WorldProvider, useWorld } from './contexts/worldContext';
+import WorldGate from './components/WorldGate';
+import GalaxyMapPage from './pages/GalaxyMapPage';
 import LoginPage from './pages/LoginPage';
 import './globalStyles.css';
 import NavbarComponent from './components/NavbarComponent';
@@ -49,12 +52,14 @@ import BlackBookPage from './pages/BlackBookPage';
 
 const AppWrapper = () => {
   const location = useLocation();
+  const { world } = useWorld();
   const shouldShowNavbar = !['/login', '/register'].includes(location.pathname);
 
   return (
     <>
       {shouldShowNavbar && <NavbarComponent />}
-      <Routes>
+      {/* Keyed by world so pages remount and refetch (filtered) data when the toggle changes */}
+      <Routes key={world}>
         {/* Base Path (Home) */}
         <Route path="/" element={<PrivateRoute element={<HomePage />} />} />
 
@@ -108,11 +113,11 @@ const AppWrapper = () => {
         <Route path="/about" element={<PrivateRoute element={<AboutPage />} />} />
 
         {/* Magic Page */}
-        <Route path="/magic" element={<PrivateRoute element={<MagicPage />} />} />
+        <Route path="/magic" element={<PrivateRoute element={<WorldGate element={<MagicPage />} />} />} />
         <Route path="/magic/schools" element={<PrivateRoute element={<SchoolsPage />} />} />
         <Route path="/subschools/:name" element={<PrivateRoute element={<SubSchoolPage />} />} />
         <Route path="/magic/classes" element={<PrivateRoute element={<ClassesPage />} />} />
-        <Route path="/magic/glyphcasting" element={<PrivateRoute element={<GlyphcastingPage />} />} />
+        <Route path="/magic/glyphcasting" element={<PrivateRoute element={<WorldGate element={<GlyphcastingPage />} />} />} />
 
         {/* Religions Page */}
         <Route path="/religions" element={<PrivateRoute element={<ReligionsPage />} />} />
@@ -125,16 +130,16 @@ const AppWrapper = () => {
         <Route path="/bestiary/add" element={<PrivateRoute element={<AddBestiaryEntryPage />} />} />
 
         {/* Maps Page */}
-        <Route path="/maps" element={<PrivateRoute element={<MapsPage />} />} />
+        <Route path="/maps" element={<PrivateRoute element={<WorldGate element={<MapsPage />} galaxyElement={<GalaxyMapPage />} />} />} />
 
         {/* Planes Page */}
-        <Route path="/planes" element={<PrivateRoute element={<PlanesPage />} />} />
+        <Route path="/planes" element={<PrivateRoute element={<WorldGate element={<PlanesPage />} />} />} />
 
         {/* Timeline */}
         <Route path="/timeline" element={<PrivateRoute element={<TimelinePage />} />} />
 
         {/* Calendar */}
-        <Route path="/calendar" element={<PrivateRoute element={<CalendarPage />} />} />
+        <Route path="/calendar" element={<PrivateRoute element={<WorldGate element={<CalendarPage />} />} />} />
 
         {/* Not Found */}
         <Route path="*" element={<NotFoundPage />} />
@@ -146,9 +151,11 @@ const AppWrapper = () => {
 const App = () => {
   return (
     <AuthProvider>
+      <WorldProvider>
       <Router basename="/LoreKeeper">
         <AppWrapper />
       </Router>
+      </WorldProvider>
     </AuthProvider>
   );
 };

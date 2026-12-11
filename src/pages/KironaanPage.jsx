@@ -9,7 +9,7 @@ import {getComposerSpellingSuggestions, decodeKironaan} from '../utils/kironaanU
 import {auth} from '../firebase';
 import KironaanExport from '../components/KironaanExport';
 
-const ADMIN_UID = 'baQCmZdQOna3KhFSjoTA3jt2Lw72';
+import useIsSuperAdmin from '../hooks/useIsSuperAdmin';
 const PAGE_SIZE = 10;
 const TYPES = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Prepositions', 'Pronouns', 'Number', 'Math', 'Phrases', 'Articles', 'Prefix', 'Suffix', 'Determiner', 'NaN'];
 
@@ -345,7 +345,7 @@ function KironaanPage() {
     const [psalmEditor, setPsalmEditor] = useState(null); // null = closed, 'new' = new, psalm obj = edit
 
     const userId = auth.currentUser?.uid;
-    const isAdmin = userId === ADMIN_UID;
+    const isAdmin = useIsSuperAdmin();
 
     useEffect(() => {
         Promise.all([getAllKironaanTerms(), getAllPsalms()])

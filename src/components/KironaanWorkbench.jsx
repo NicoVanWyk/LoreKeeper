@@ -9,7 +9,7 @@ import {
 } from '../utils/kironaanUtils';
 import KironaanRenderer from '../components/KironaanRenderer';
 
-const ADMIN_UID = 'baQCmZdQOna3KhFSjoTA3jt2Lw72';
+import useIsSuperAdmin from '../hooks/useIsSuperAdmin';
 const TYPES = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Prepositions', 'Pronouns', 'Number', 'Math', 'Phrases', 'Articles', 'Prefix', 'Suffix', 'Determiner', 'NaN'];
 const POP_PAGE_SZ = 6;
 const FLOATING_PUNCT = ['.', ',', '(', ')', '+', '-', '/', '*', '='];
@@ -1464,7 +1464,7 @@ function ValidateTab({terms}) {
 
 function KironaanWorkbench({userId, terms, onTermsChange}) {
     const [tab, setTab] = useState('compose');
-    const isAdmin = userId === ADMIN_UID;
+    const isAdmin = useIsSuperAdmin();
     return (
         <div>
             <h2 style={{marginBottom: 2}}>Kironaan Workbench</h2>

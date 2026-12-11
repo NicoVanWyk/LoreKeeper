@@ -1,5 +1,6 @@
 // bestiaryService.js
 import { db } from '../firebase';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 
 // Collection references
@@ -9,7 +10,7 @@ const racesCollection = collection(db, 'Races');
 // Add a new creature
 async function addCreature(creature) {
     try {
-        const docRef = await addDoc(creaturesCollection, creature);
+        const docRef = await addDoc(creaturesCollection, withWorld(creature));
         console.log("Creature added with ID: ", docRef.id);
     } catch (e) {
         console.error("Error adding creature: ", e);
@@ -19,7 +20,7 @@ async function addCreature(creature) {
 // Add a new race
 async function addRace(race) {
     try {
-        const docRef = await addDoc(racesCollection, race);
+        const docRef = await addDoc(racesCollection, withWorld(race));
         console.log("Race added with ID: ", docRef.id);
     } catch (e) {
         console.error("Error adding race: ", e);
@@ -33,7 +34,7 @@ async function getAllCreatures() {
     querySnapshot.forEach((doc) => {
         creatures.push({ id: doc.id, ...doc.data() });
     });
-    return creatures;
+    return filterByWorld(creatures);
 }
 
 // Get all races
@@ -43,7 +44,7 @@ async function getAllRaces() {
     querySnapshot.forEach((doc) => {
         races.push({ id: doc.id, ...doc.data() });
     });
-    return races;
+    return filterByWorld(races);
 }
 
 // Get a specific creature by ID

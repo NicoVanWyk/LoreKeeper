@@ -1,4 +1,5 @@
 import { db } from '../firebase';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { collection, addDoc, getDocs, doc, getDoc, updateDoc } from 'firebase/firestore';
 
 // Reference to the 'Alliances' collection
@@ -7,7 +8,7 @@ const alliancesCollection = collection(db, 'Alliances');
 // Add a new alliance
 export const addAlliance = async (allianceData) => {
     try {
-        await addDoc(alliancesCollection, allianceData);
+        await addDoc(alliancesCollection, withWorld(allianceData));
     } catch (error) {
         console.error('Error adding alliance: ', error);
         throw error;
@@ -19,7 +20,7 @@ export const getAllAlliances = async () => {
     try {
         const snapshot = await getDocs(alliancesCollection);
         const alliances = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        return alliances;
+        return filterByWorld(alliances);
     } catch (error) {
         console.error('Error getting alliances: ', error);
         throw error;

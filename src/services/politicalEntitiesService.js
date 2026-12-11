@@ -1,16 +1,17 @@
 // src/services/politicalEntitiesService.js
 import { db } from '../firebase';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { collection, addDoc, deleteDoc, doc, getDocs, updateDoc, getDoc } from 'firebase/firestore';
 
 const politicalEntitiesCollection = collection(db, 'PoliticalEntities');
 
 export const getAllPoliticalEntities = async () => {
     const snapshot = await getDocs(politicalEntitiesCollection);
-    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return filterByWorld(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
 };
 
 export const addPoliticalEntity = async (politicalEntity) => {
-    return await addDoc(politicalEntitiesCollection, politicalEntity);
+    return await addDoc(politicalEntitiesCollection, withWorld(politicalEntity));
 };
 
 export const deletePoliticalEntity = async (id) => {

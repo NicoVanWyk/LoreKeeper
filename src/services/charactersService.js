@@ -1,12 +1,13 @@
 // src/services/charactersService.js
 import { addDoc, collection, getDocs, doc, getDoc, setDoc } from 'firebase/firestore';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { db } from '../firebase';
 
 const charactersCollection = collection(db, 'Characters');
 
 export const addCharacter = async (characterData) => {
     try {
-        const docRef = await addDoc(charactersCollection, characterData);
+        const docRef = await addDoc(charactersCollection, withWorld(characterData));
         console.log('Document written with ID: ', docRef.id);
         return docRef.id;
     } catch (error) {
@@ -19,7 +20,7 @@ export const getAllCharacters = async () => {
     try {
         const querySnapshot = await getDocs(charactersCollection);
         const characters = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        return characters;
+        return filterByWorld(characters);
     } catch (error) {
         console.error('Error fetching characters: ', error);
         throw error;

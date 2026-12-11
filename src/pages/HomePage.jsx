@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './css/HomePage.module.css';
 import { getCharacter } from '../services/charactersService';
+import { useWorld } from "../contexts/worldContext";
 
 function HomePage() {
     const navigate = useNavigate();
+    const { world } = useWorld();
     const [character, setCharacter] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -29,7 +31,7 @@ function HomePage() {
     return (
         <div className={styles.homeContainer}>
             <header className={styles.homeHeader}>
-                <h1>Welcome to Irea</h1>
+                <h1>Welcome to {world === 'galaxy' ? 'the Galaxy' : 'Irea'}</h1>
                 <p>Lore, timeline, maps &  Characters</p>
             </header>
 

@@ -9,7 +9,7 @@ import {
 } from '../utils/kironaanUtils';
 import KironaanRenderer from '../components/KironaanRenderer';
 
-const ADMIN_UID = 'baQCmZdQOna3KhFSjoTA3jt2Lw72';
+import useIsSuperAdmin from '../hooks/useIsSuperAdmin';
 const TYPES = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Prepositions', 'Pronouns', 'Number', 'Math', 'Phrases', 'Articles', 'Prefix', 'Suffix', 'Determiner', 'NaN'];
 const POP_PAGE_SZ = 6;
 const FLOATING_PUNCT = ['.', ',', '(', ')', '+', '-', '/', '*', '='];
@@ -228,7 +228,7 @@ function EditorWordPopover({popover, currentTermId, terms, onSelect, onQuickAdd,
 }
 
 function BlackBookEditor({psalm, terms, onTermsChange, onSave, onClose, userId, nextOrder}) {
-    const isAdmin = userId === ADMIN_UID;
+    const isAdmin = useIsSuperAdmin();
 
     const [title, setTitle] = useState(psalm?.title || '');
     const [order, setOrder] = useState(psalm?.order ?? nextOrder ?? 1);

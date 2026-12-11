@@ -1,4 +1,5 @@
 import { addDoc, collection, getDocs, doc, updateDoc, getDoc } from 'firebase/firestore';
+import { filterByWorld, withWorld } from '../utils/worldUtils';
 import { db } from '../firebase';
 
 const magicDocRef = doc(db, 'Magic', 'main'); // A document to hold subcollections
@@ -7,7 +8,7 @@ const classesCollection = collection(magicDocRef, 'Classes');
 
 export const addSchool = async (schoolData) => {
     try {
-        const docRef = await addDoc(schoolsCollection, schoolData);
+        const docRef = await addDoc(schoolsCollection, withWorld(schoolData));
         console.log('Document written with ID: ', docRef.id);
         return docRef.id;
     } catch (error) {
@@ -23,7 +24,7 @@ export const getSchools = async () => {
         querySnapshot.forEach((doc) => {
             schools.push({ id: doc.id, ...doc.data() });
         });
-        return schools;
+        return filterByWorld(schools);
     } catch (error) {
         console.error('Error getting documents: ', error);
         throw error;
@@ -58,7 +59,7 @@ export const updateSchool = async (schoolId, schoolData) => {
 
 export const addClass = async (classData) => {
     try {
-        const docRef = await addDoc(classesCollection, classData);
+        const docRef = await addDoc(classesCollection, withWorld(classData));
         console.log('Document written with ID: ', docRef.id);
         return docRef.id;
     } catch (error) {
@@ -74,7 +75,7 @@ export const getClasses = async () => {
         querySnapshot.forEach((doc) => {
             classes.push({ id: doc.id, ...doc.data() });
         });
-        return classes;
+        return filterByWorld(classes);
     } catch (error) {
         console.error('Error getting documents: ', error);
         throw error;
